@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Appointment Booking System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <h1 class="logo">🧪 MedLab Booking</h1>
+    <div class="nav-actions">
+      <button id="adminBtn" class="btn small">Admin Panel</button>
+      <div id="themeToggle" class="theme-toggle">🌙</div>
+    </div>
+  </nav>
+
+  <!-- USER SECTION -->
+  <main id="userSection" class="fade-in">
+    <section class="booking-form">
+      <h2>Book Your Test</h2>
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number" required />
+        </div>
+        <div class="form-group">
+          <label>Select Test</label>
+          <select id="test" required>
+            <option value="">-- Choose Test --</option>
+            <option>Blood Test</option>
+            <option>ECG</option>
+            <option>Diabetes Test</option>
+            <option>Thyroid Test</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="date" required />
+        </div>
+        <div class="form-group">
+          <label>Time Slot</label>
+          <select id="time" required>
+            <option value="">-- Select Time --</option>
+            <option>9:00 AM - 10:00 AM</option>
+            <option>10:00 AM - 11:00 AM</option>
+            <option>11:00 AM - 12:00 PM</option>
+            <option>1:00 PM - 2:00 PM</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Book Appointment</button>
+      </form>
+    </section>
+
+    <section class="booking-list">
+      <h2>Your Bookings</h2>
+      <input type="text" id="searchBox" placeholder="🔍 Search by name or test..." />
+      <div id="bookingsContainer" class="fade-in"></div>
+    </section>
+  </main>
+
+  <!-- ADMIN PANEL -->
+  <main id="adminSection" class="hidden fade-in">
+    <section class="booking-list">
+      <h2>Admin Dashboard 🧑‍💼</h2>
+      <input type="text" id="adminSearch" placeholder="Search by name, test, or phone..." />
+      <div id="adminBookings"></div>
+      <button id="logoutBtn" class="btn danger">Logout</button>
+    </section>
+  </main>
+
+  <!-- POPUP: CONFIRMATION -->
+  <div class="popup" id="popup">
+    <div class="popup-content fade-in">
+      <h3>✅ Booking Confirmed!</h3>
+      <p>Your test has been successfully scheduled.</p>
+      <button id="closePopup" class="btn">OK</button>
+    </div>
+  </div>
+
+  <!-- POPUP: ADMIN LOGIN -->
+  <div id="loginPopup" class="popup">
+    <div class="popup-content fade-in">
+      <h3>Admin Login</h3>
+      <input type="password" id="adminPass" placeholder="Enter Admin Password" />
+      <button id="loginBtn" class="btn">Login</button>
+      <button id="cancelLogin" class="btn danger">Cancel</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 MedLab | Designed with ❤️ by Talal</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
